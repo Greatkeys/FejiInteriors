@@ -1,0 +1,6 @@
+.env*
+!.env.example
+.orders/
+.vercel/
+node_modules/
+contact.local.json
