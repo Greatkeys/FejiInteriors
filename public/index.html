@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="FejiInteriors. Explore room layouts, finishes and furniture in an interactive 3D studio.">
+<title>FejiInteriors</title>
+<link rel="icon" href="./mark.svg">
+<link rel="stylesheet" href="./style.css">
+<script type="module" src="./app.js"></script>
+</head>
+<body>
+<header class="shell header">
+<a class="brand" href="#home"><img src="./mark.svg" alt="">FejiInteriors<span>BY KEYS</span></a>
+<nav aria-label="Main navigation"><a href="#home">Home</a><a href="#studio">3D Studio</a><a href="#about">About</a><a href="#contact">Contact</a></nav>
+</header>
+<main class="shell">
+<section id="home" class="page">
+<div class="hero">
+<div class="intro"><p class="eyebrow">The interior design studio</p><h1>Make room<br>for <em>better living.</em></h1><p>Try furniture, finishes, and color in a room you can view from any angle. When it feels right, share the design with the studio.</p><a class="button" href="#studio">Open the 3D Studio</a></div>
+<div class="hero-image" role="img" aria-label="Living room with warm wood, soft textiles and an olive green sofa"></div>
+</div>
+<div class="steps"><article><h2>Explore a room</h2><p>Rotate the model and try different furniture, colors, and layouts.</p></article><article><h2>Bring your space</h2><p>Add a reference photo or choose a frame from a room video.</p></article><article><h2>Share your design</h2><p>Send your selections to the studio for a quote and next steps.</p></article></div>
+</section>
+<section id="studio" class="page" hidden>
+<p class="eyebrow">FejiInteriors</p><h1>3D Studio</h1>
+<div class="workspace">
+<div><div class="viewport"><canvas id="room" width="900" height="640" aria-label="Interactive 3D living room"></canvas><span class="caption">Drag to rotate</span></div>
+<div class="actions" aria-label="Camera controls"><button id="left" type="button">Rotate left</button><button id="right" type="button">Rotate right</button><button id="zoom-in" type="button">Zoom in</button><button id="zoom-out" type="button">Zoom out</button><button id="reset-view" type="button">Reset view</button></div></div>
+<div class="card"><h2>Room finishes</h2><div id="controls"></div><div class="actions"><button id="reset" type="button">Reset room</button><a class="button" href="#order-form">Request a quote</a></div></div>
+</div>
+<form id="order-form" class="card form"><h2>Send your design</h2><p>We'll include your furniture choices, colors, and room dimensions with your request.</p>
+<div class="fields"><label>Name<input name="name" autocomplete="name" required maxlength="100"></label><label>Email<input name="email" type="email" autocomplete="email" required maxlength="200"></label></div>
+<label>Project notes<textarea name="notes" maxlength="2000" rows="4" placeholder="Tell us about your room, priorities or budget."></textarea></label>
+<fieldset><legend>Room reference (optional)</legend><p>Attach a photo or select a still from a room video. On supported phones you can take a photo or record directly.</p>
+<div class="fields"><label>Choose photo<input id="photo" type="file" accept="image/*" capture="environment"></label><label>Choose video<input id="video" type="file" accept="video/*" capture="environment"></label></div>
+<video id="clip" controls playsinline preload="metadata" hidden></video>
+<button id="frame" type="button" hidden>Use current frame</button>
+<img id="reference" alt="Selected room reference" hidden><button id="clear" type="button" hidden>Remove reference</button>
+<p id="media-status" role="status"></p></fieldset>
+<button class="button" type="submit">Send design request</button><p role="status" class="result"></p></form>
+</section>
+<section id="about" class="page text-page" hidden><p class="eyebrow">Our studio</p><h1>About FejiInteriors.</h1><p class="lead">We design rooms around the way people live.</p><p>FejiFejiInteriors is a demo interior design studio focused on thoughtful layouts, approachable materials, and furniture that fits real routines. Keys brings website development and interactive design to the studio experience so you can explore choices before asking for a quote.</p><h2>From concept to installation</h2><p>We start with what you want to keep, what needs to change, and how you use the room. Your studio design and reference photo give us a starting point for reviewing measurements, sourcing pieces, and estimating the work.</p><a class="button" href="#studio">Try the studio</a></section>
+<section id="contact" class="page text-page" hidden><p class="eyebrow">Get in touch</p><h1>Contact us.</h1><p class="lead">Tell us what you have in mind for your space.</p><p id="studio-contact" hidden></p><form id="contact-form" class="card form">
+<div class="fields"><label>Name<input name="name" autocomplete="name" maxlength="100" required></label><label>Email<input name="email" type="email" autocomplete="email" maxlength="200" required></label></div>
+<label>Message<textarea name="notes" rows="5" maxlength="2000" required></textarea></label><button class="button" type="submit">Send message</button><p role="status" class="result"></p></form></section>
+<section id="admin" class="page" hidden><p class="eyebrow">Studio management</p><h1>Request dashboard</h1><form id="admin-form" class="card form"><label>Admin access key<input name="key" type="password" autocomplete="current-password" required></label><button class="button" type="submit">Load requests</button><p class="result" role="status"></p></form><div id="dashboard-tools" class="actions" hidden><label>Filter by status<select id="request-filter"><option>All</option><option>New</option><option>In review</option><option>Completed</option></select></label><p id="request-count" role="status"></p></div><div id="requests" class="requests"></div></section>
+</main>
+<footer class="shell footer"><span>FejiInteriors</span><a href="#admin">Admin dashboard</a></footer>
+</body></html>
